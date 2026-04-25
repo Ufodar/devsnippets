@@ -1,0 +1,202 @@
+[
+  {
+    "id": "starter-001",
+    "title": "Undo Last Commit (Keep Changes)",
+    "language": "bash",
+    "category": "Git",
+    "description": "Undo the last git commit while keeping all changes staged",
+    "code": "git reset --soft HEAD~1",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-002",
+    "title": "Amend Last Commit Message",
+    "language": "bash",
+    "category": "Git",
+    "description": "Change the message of the most recent commit",
+    "code": "git commit --amend -m \"New commit message\"",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-003",
+    "title": "Force Push with Lease (Safe)",
+    "language": "bash",
+    "category": "Git",
+    "description": "Force push but reject if someone else pushed first",
+    "code": "git push --force-with-lease",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-004",
+    "title": "Remove Stopped Containers",
+    "language": "bash",
+    "category": "Docker",
+    "description": "Remove all stopped Docker containers",
+    "code": "docker container prune -f",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-005",
+    "title": "Remove Unused Images",
+    "language": "bash",
+    "category": "Docker",
+    "description": "Remove all unused Docker images",
+    "code": "docker image prune -a -f",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-006",
+    "title": "Docker Compose Rebuild & Up",
+    "language": "bash",
+    "category": "Docker",
+    "description": "Rebuild images and start containers in detached mode",
+    "code": "docker compose up -d --build",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-007",
+    "title": "Email Validation Regex",
+    "language": "regex",
+    "category": "Regex",
+    "description": "Match most common email address formats",
+    "code": "^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\\.[a-zA-Z]{2,}$",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-008",
+    "title": "URL Validation Regex",
+    "language": "regex",
+    "category": "Regex",
+    "description": "Match HTTP and HTTPS URLs",
+    "code": "https?:\\/\\/(www\\.)?[-a-zA-Z0-9@:%._\\+~#=]{1,256}\\.[a-zA-Z0-9()]{1,6}\\b([-a-zA-Z0-9()@:%_\\+.~#?&//=]*)",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-009",
+    "title": "Strong Password Regex",
+    "language": "regex",
+    "category": "Regex",
+    "description": "Require 8+ chars, uppercase, lowercase, number, and special char",
+    "code": "^(?=.*[a-z])(?=.*[A-Z])(?=.*\\d)(?=.*[@$!%*?&])[A-Za-z\\d@$!%*?&]{8,}$",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-010",
+    "title": "Debounce Function",
+    "language": "javascript",
+    "category": "JavaScript",
+    "description": "Debounce a function call with configurable delay",
+    "code": "function debounce(fn, delay = 300) {\n  let timer;\n  return (...args) => {\n    clearTimeout(timer);\n    timer = setTimeout(() => fn(...args), delay);\n  };\n}",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-011",
+    "title": "Deep Clone Object",
+    "language": "javascript",
+    "category": "JavaScript",
+    "description": "Deep clone an object using structured clone API",
+    "code": "const deepClone = (obj) => structuredClone(obj);",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-012",
+    "title": "Fetch with Error Handling",
+    "language": "javascript",
+    "category": "JavaScript",
+    "description": "Fetch wrapper with proper error handling and JSON parsing",
+    "code": "async function fetchJson(url, options = {}) {\n  try {\n    const response = await fetch(url, {\n      headers: { 'Content-Type': 'application/json' },\n      ...options,\n    });\n    if (!response.ok) {\n      throw new Error(`HTTP ${response.status}: ${response.statusText}`);\n    }\n    return await response.json();\n  } catch (error) {\n    console.error(`Fetch failed: ${url}`, error);\n    throw error;\n  }\n}",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-013",
+    "title": "List Comprehension with Filter",
+    "language": "python",
+    "category": "Python",
+    "description": "Filter and transform a list in one expression",
+    "code": "results = [x.transform() for x in items if x.is_valid()]",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-014",
+    "title": "Read JSON File",
+    "language": "python",
+    "category": "Python",
+    "description": "Read and parse a JSON file with proper error handling",
+    "code": "import json\n\ndef read_json(filepath):\n    try:\n        with open(filepath, 'r') as f:\n            return json.load(f)\n    except (FileNotFoundError, json.JSONDecodeError) as e:\n        print(f\"Error reading {filepath}: {e}\")\n        return None",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-015",
+    "title": "Flexbox Centering",
+    "language": "css",
+    "category": "CSS",
+    "description": "Center content both horizontally and vertically with flexbox",
+    "code": ".center {\n  display: flex;\n  align-items: center;\n  justify-content: center;\n}",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-016",
+    "title": "Modern CSS Reset",
+    "language": "css",
+    "category": "CSS",
+    "description": "Minimal CSS reset for consistent cross-browser styling",
+    "code": "*, *::before, *::after {\n  box-sizing: border-box;\n  margin: 0;\n  padding: 0;\n}\n\nhtml {\n  -moz-text-size-adjust: none;\n  -webkit-text-size-adjust: none;\n  text-size-adjust: none;\n}",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-017",
+    "title": "Find & Replace in Files",
+    "language": "bash",
+    "category": "Shell",
+    "description": "Search and replace text across all files in a directory",
+    "code": "grep -rl 'old_text' ./ | xargs sed -i '' 's/old_text/new_text/g'",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-018",
+    "title": "Kill Process on Port",
+    "language": "bash",
+    "category": "Shell",
+    "description": "Find and kill a process running on a specific port",
+    "code": "lsof -ti:3000 | xargs kill -9",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-019",
+    "title": "Create Index if Not Exists",
+    "language": "sql",
+    "category": "SQL",
+    "description": "Create a database index only if it does not already exist",
+    "code": "CREATE INDEX IF NOT EXISTS idx_users_email\nON users (email);",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  },
+  {
+    "id": "starter-020",
+    "title": "Generic API Response Type",
+    "language": "typescript",
+    "category": "TypeScript",
+    "description": "TypeScript generic type for consistent API response shapes",
+    "code": "interface ApiResponse<T> {\n  data: T;\n  success: boolean;\n  message?: string;\n  errors?: string[];\n}",
+    "createdAt": "2024-01-01T00:00:00.000Z",
+    "updatedAt": "2024-01-01T00:00:00.000Z"
+  }
+]

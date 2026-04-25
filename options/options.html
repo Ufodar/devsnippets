@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DevSnippets - Settings</title>
+  <link rel="stylesheet" href="options.css">
+</head>
+<body>
+  <div class="app">
+    <!-- Header -->
+    <header class="header">
+      <div class="header-content">
+        <div class="logo">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="16 18 22 12 16 6"></polyline>
+            <polyline points="8 6 2 12 8 18"></polyline>
+          </svg>
+          <h1>DevSnippets</h1>
+        </div>
+        <span class="version">v1.0.0</span>
+      </div>
+    </header>
+
+    <!-- Navigation -->
+    <nav class="nav">
+      <button class="nav-btn active" data-tab="snippets">Snippets</button>
+      <button class="nav-btn" data-tab="import-export">Import / Export</button>
+      <button class="nav-btn" data-tab="settings">Settings</button>
+      <button class="nav-btn" data-tab="about">About</button>
+    </nav>
+
+    <!-- Content -->
+    <main class="content">
+
+      <!-- Snippets Tab -->
+      <div class="tab-content active" id="tab-snippets">
+        <div class="tab-header">
+          <h2>Manage Snippets</h2>
+          <div class="tab-actions">
+            <input type="text" id="search-input" placeholder="Search snippets..." />
+            <button class="btn btn-primary" id="add-snippet-btn">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <line x1="12" y1="5" x2="12" y2="19"></line>
+                <line x1="5" y1="12" x2="19" y2="12"></line>
+              </svg>
+              New Snippet
+            </button>
+          </div>
+        </div>
+        <div class="snippet-table" id="snippet-table">
+          <div class="table-header">
+            <span class="col-title">Title</span>
+            <span class="col-language">Language</span>
+            <span class="col-category">Category</span>
+            <span class="col-date">Modified</span>
+            <span class="col-actions">Actions</span>
+          </div>
+          <div class="table-body" id="snippet-table-body">
+            <!-- Rendered by JS -->
+          </div>
+        </div>
+      </div>
+
+      <!-- Import/Export Tab -->
+      <div class="tab-content" id="tab-import-export">
+        <h2>Import / Export Snippets</h2>
+        <p class="tab-description">Backup your snippets or transfer them to another device.</p>
+
+        <div class="io-section">
+          <h3>Export</h3>
+          <p>Download all your snippets as a JSON file.</p>
+          <button class="btn btn-primary" id="export-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="7 10 12 15 17 10"></polyline>
+              <line x1="12" y1="15" x2="12" y2="3"></line>
+            </svg>
+            Export as JSON
+          </button>
+        </div>
+
+        <div class="io-section">
+          <h3>Import</h3>
+          <p>Load snippets from a previously exported JSON file.</p>
+          <div class="import-options">
+            <label class="radio-label">
+              <input type="radio" name="import-mode" value="merge" checked />
+              <span>Merge with existing (keep current + add new)</span>
+            </label>
+            <label class="radio-label">
+              <input type="radio" name="import-mode" value="replace" />
+              <span>Replace all (delete current + import)</span>
+            </label>
+          </div>
+          <button class="btn btn-secondary" id="import-btn">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
+              <polyline points="17 8 12 3 7 8"></polyline>
+              <line x1="12" y1="3" x2="12" y2="15"></line>
+            </svg>
+            Import from JSON
+          </button>
+          <input type="file" id="import-file" accept=".json" style="display: none;" />
+        </div>
+      </div>
+
+      <!-- Settings Tab -->
+      <div class="tab-content" id="tab-settings">
+        <h2>Settings</h2>
+        <div class="settings-form">
+          <div class="setting-group">
+            <label for="setting-default-language">Default Language</label>
+            <span class="setting-desc">Language tag applied to new snippets by default</span>
+            <select id="setting-default-language">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="bash">Bash/Shell</option>
+              <option value="css">CSS</option>
+              <option value="html">HTML</option>
+              <option value="sql">SQL</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+              <option value="text">Plain Text</option>
+            </select>
+          </div>
+
+          <div class="setting-group">
+            <label for="setting-font-size">Code Font Size</label>
+            <span class="setting-desc">Font size for code display (px)</span>
+            <input type="text" id="setting-font-size" value="13" />
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="setting-line-numbers" />
+              Show Line Numbers
+            </label>
+            <span class="setting-desc">Display line numbers alongside code snippets</span>
+          </div>
+
+          <div class="setting-group">
+            <label class="checkbox-label">
+              <input type="checkbox" id="setting-reset-starter" />
+              Reload Starter Snippets
+            </label>
+            <span class="setting-desc">Re-import the 20 pre-loaded starter snippets (will not overwrite existing snippets)</span>
+          </div>
+
+          <button class="btn btn-primary" id="save-settings-btn">Save Settings</button>
+        </div>
+      </div>
+
+      <!-- About Tab -->
+      <div class="tab-content" id="tab-about">
+        <h2>About DevSnippets</h2>
+        <div class="about-content">
+          <div class="about-logo">
+            <svg width="64" height="64" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <h3>DevSnippets - Code Snippet Manager</h3>
+          <p class="about-version">Version 1.0.0</p>
+          <p>DevSnippets is a quick-access code snippet manager that lives in your browser. Save, search, and paste code snippets from any webpage with a keyboard shortcut.</p>
+
+          <div class="about-section">
+            <h4>Keyboard Shortcuts</h4>
+            <div class="shortcut-list">
+              <div class="shortcut-item">
+                <kbd>Ctrl+Shift+S</kbd>
+                <span>Open DevSnippets</span>
+              </div>
+              <div class="shortcut-item">
+                <kbd>Ctrl+Shift+X</kbd>
+                <span>Save selected text as snippet</span>
+              </div>
+              <div class="shortcut-item">
+                <kbd>Arrow Keys</kbd>
+                <span>Navigate snippets</span>
+              </div>
+              <div class="shortcut-item">
+                <kbd>Enter</kbd>
+                <span>Copy selected snippet</span>
+              </div>
+              <div class="shortcut-item">
+                <kbd>Ctrl+N</kbd>
+                <span>New snippet</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="about-section">
+            <h4>Privacy</h4>
+            <p>DevSnippets stores all data locally in your browser using the Chrome Storage API. No data is ever sent to any server. Your snippets are completely private.</p>
+          </div>
+
+          <div class="about-section">
+            <h4>Feedback</h4>
+            <p>Found a bug or have a feature request? Visit the <a href="https://github.com/devsnippets/extension" target="_blank">GitHub repository</a>.</p>
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <!-- Edit Modal -->
+  <div class="modal-overlay" id="modal-overlay" style="display: none;">
+    <div class="modal">
+      <div class="modal-header">
+        <h3 id="modal-title">New Snippet</h3>
+        <button class="modal-close" id="modal-close">&times;</button>
+      </div>
+      <form id="snippet-form">
+        <div class="form-group">
+          <label for="form-title">Title</label>
+          <input type="text" id="form-title" placeholder="e.g. Fetch with Error Handling" required />
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="form-language">Language</label>
+            <select id="form-language">
+              <option value="javascript">JavaScript</option>
+              <option value="typescript">TypeScript</option>
+              <option value="python">Python</option>
+              <option value="bash">Bash/Shell</option>
+              <option value="css">CSS</option>
+              <option value="html">HTML</option>
+              <option value="sql">SQL</option>
+              <option value="regex">Regex</option>
+              <option value="go">Go</option>
+              <option value="rust">Rust</option>
+              <option value="json">JSON</option>
+              <option value="yaml">YAML</option>
+              <option value="dockerfile">Dockerfile</option>
+              <option value="text">Plain Text</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="form-category">Category</label>
+            <input type="text" id="form-category" placeholder="e.g. Git, Docker" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="form-description">Description</label>
+          <input type="text" id="form-description" placeholder="Brief description" />
+        </div>
+        <div class="form-group">
+          <label for="form-code">Code</label>
+          <textarea id="form-code" rows="10" placeholder="Paste or type your code..." required></textarea>
+        </div>
+        <div class="form-actions">
+          <button type="button" class="btn btn-secondary" id="form-cancel">Cancel</button>
+          <button type="submit" class="btn btn-primary">Save Snippet</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="../lib/highlighter.js"></script>
+  <script src="options.js"></script>
+</body>
+</html>
